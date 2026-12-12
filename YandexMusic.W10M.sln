@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "YandexMusic.W10M", "YandexMusic.W10M\YandexMusic.W10M.csproj", "{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|ARM = Debug|ARM
+		Release|ARM = Release|ARM
+		Debug|x86 = Debug|x86
+		Release|x86 = Release|x86
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Debug|ARM.ActiveCfg = Debug|ARM
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Debug|ARM.Build.0 = Debug|ARM
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Release|ARM.ActiveCfg = Release|ARM
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Release|ARM.Build.0 = Release|ARM
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Debug|x86.ActiveCfg = Debug|x86
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Debug|x86.Build.0 = Debug|x86
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Release|x86.ActiveCfg = Release|x86
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Release|x86.Build.0 = Release|x86
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Debug|x64.ActiveCfg = Debug|x64
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Debug|x64.Build.0 = Debug|x64
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Release|x64.ActiveCfg = Release|x64
+		{A5B6C7D8-1234-4ABC-9DEF-1234567890AB}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+EndGlobal
