@@ -16,16 +16,6 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Find Windows SDK metadata
-        shell: pwsh
-        run: |
-          Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\UnionMetadata" -Directory -ErrorAction SilentlyContinue |
-            Select-Object FullName
-          Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\References" -Directory -ErrorAction SilentlyContinue |
-            Select-Object FullName
-          Get-ChildItem "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETCore" -Directory -ErrorAction SilentlyContinue |
-            Select-Object FullName
-
       - name: Create development certificate
         shell: pwsh
         run: |
@@ -45,7 +35,7 @@ jobs:
           /t:Restore
           /p:Configuration=Release
           /p:Platform=ARM
-          /p:TargetPlatformVersion=10.0.19041.0
+          /p:TargetPlatformVersion=10.0.26100.0
           /p:TargetPlatformMinVersion=10.0.15063.0
 
       - name: Build ARM package
@@ -54,7 +44,7 @@ jobs:
           /t:Build
           /p:Configuration=Release
           /p:Platform=ARM
-          /p:TargetPlatformVersion=10.0.19041.0
+          /p:TargetPlatformVersion=10.0.26100.0
           /p:TargetPlatformMinVersion=10.0.15063.0
           /p:AppxBundle=Never
           /p:GenerateAppxPackageOnBuild=true
