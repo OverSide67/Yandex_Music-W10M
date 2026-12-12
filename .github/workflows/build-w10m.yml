@@ -16,9 +16,15 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Find available Windows 10 SDK package
+      - name: Find Windows SDK metadata
         shell: pwsh
-        run: choco search windows-sdk --all-versions
+        run: |
+          Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\UnionMetadata" -Directory -ErrorAction SilentlyContinue |
+            Select-Object FullName
+          Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\References" -Directory -ErrorAction SilentlyContinue |
+            Select-Object FullName
+          Get-ChildItem "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETCore" -Directory -ErrorAction SilentlyContinue |
+            Select-Object FullName
 
       - name: Create development certificate
         shell: pwsh
