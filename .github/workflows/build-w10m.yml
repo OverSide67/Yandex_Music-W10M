@@ -16,9 +16,9 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Install Windows 10 19041 SDK
+      - name: Find available Windows 10 SDK package
         shell: pwsh
-        run: choco install windows-sdk-10.0.19041.0 --yes --no-progress
+        run: choco search windows-sdk --all-versions
 
       - name: Create development certificate
         shell: pwsh
