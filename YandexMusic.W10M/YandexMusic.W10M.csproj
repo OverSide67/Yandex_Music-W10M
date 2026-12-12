@@ -23,15 +23,15 @@
     <IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">
-    <OutputPath>bin\\ARM\\Release\\</OutputPath>
-    <IntermediateOutputPath>obj\\ARM\\Release\\</IntermediateOutputPath>
+    <OutputPath>bin\ARM\Release\</OutputPath>
+    <IntermediateOutputPath>obj\ARM\Release\</IntermediateOutputPath>
     <Optimize>true</Optimize>
     <DebugType>pdbonly</DebugType>
     <PlatformTarget>ARM</PlatformTarget>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|ARM'">
-    <OutputPath>bin\\ARM\\Debug\\</OutputPath>
-    <IntermediateOutputPath>obj\\ARM\\Debug\\</IntermediateOutputPath>
+    <OutputPath>bin\ARM\Debug\</OutputPath>
+    <IntermediateOutputPath>obj\ARM\Debug\</IntermediateOutputPath>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <PlatformTarget>ARM</PlatformTarget>
@@ -49,6 +49,6 @@
   <ItemGroup>
     <None Include="Assets\README.md" />
   </ItemGroup>
-  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
   <Import Project="..\packages\Microsoft.NETCore.UniversalWindowsPlatform.6.2.14\build\Microsoft.NETCore.UniversalWindowsPlatform.targets" Condition="Exists('..\packages\Microsoft.NETCore.UniversalWindowsPlatform.6.2.14\build\Microsoft.NETCore.UniversalWindowsPlatform.targets')" />
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
 </Project>
