@@ -16,6 +16,10 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
+      - name: Install Windows 10 19041 SDK
+        shell: pwsh
+        run: choco install windows-sdk-10.0.19041.0 --yes --no-progress
+
       - name: Create development certificate
         shell: pwsh
         run: |
@@ -30,7 +34,13 @@ jobs:
           Export-PfxCertificate -Cert $cert -FilePath "$env:GITHUB_WORKSPACE\YandexMusicW10M.pfx" -Password $password
 
       - name: Restore
-        run: msbuild YandexMusic.W10M\YandexMusic.W10M.csproj /t:Restore /p:Configuration=Release /p:Platform=ARM
+        run: >
+          msbuild YandexMusic.W10M\YandexMusic.W10M.csproj
+          /t:Restore
+          /p:Configuration=Release
+          /p:Platform=ARM
+          /p:TargetPlatformVersion=10.0.19041.0
+          /p:TargetPlatformMinVersion=10.0.15063.0
 
       - name: Build ARM package
         run: >
@@ -38,6 +48,8 @@ jobs:
           /t:Build
           /p:Configuration=Release
           /p:Platform=ARM
+          /p:TargetPlatformVersion=10.0.19041.0
+          /p:TargetPlatformMinVersion=10.0.15063.0
           /p:AppxBundle=Never
           /p:GenerateAppxPackageOnBuild=true
           /p:AppxPackageSigningEnabled=true
