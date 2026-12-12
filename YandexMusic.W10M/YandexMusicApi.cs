@@ -35,23 +35,21 @@ namespace YandexMusic.W10M
 
         private static JsonObject ObjectAt(JsonObject source, string key)
         {
-            JsonValue value;
-            JsonObject result;
+            IJsonValue value;
             return source != null && source.TryGetValue(key, out value) && value.ValueType == JsonValueType.Object
-                && value.TryGetObject(out result) ? result : null;
+                ? value.GetObject() : null;
         }
 
         private static JsonArray ArrayAt(JsonObject source, string key)
         {
-            JsonValue value;
-            JsonArray result;
+            IJsonValue value;
             return source != null && source.TryGetValue(key, out value) && value.ValueType == JsonValueType.Array
-                && value.TryGetArray(out result) ? result : null;
+                ? value.GetArray() : null;
         }
 
         private static string StringAt(JsonObject source, string key)
         {
-            JsonValue value;
+            IJsonValue value;
             if (source == null || !source.TryGetValue(key, out value)) return "";
             if (value.ValueType == JsonValueType.String) return value.GetString();
             if (value.ValueType == JsonValueType.Number) return value.GetNumber().ToString(CultureInfo.InvariantCulture);
