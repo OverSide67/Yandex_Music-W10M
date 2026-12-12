@@ -18,6 +18,8 @@
     <AppxPackage>true</AppxPackage>
     <AppxBundle>Never</AppxBundle>
     <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
+    <OutputPath>bin\$(Platform)\$(Configuration)\</OutputPath>
+    <IntermediateOutputPath>obj\$(Platform)\$(Configuration)\</IntermediateOutputPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|ARM'">
     <OutputPath>bin\\ARM\\Release\\</OutputPath>
