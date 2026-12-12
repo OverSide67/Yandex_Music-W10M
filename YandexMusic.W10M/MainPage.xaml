@@ -4,15 +4,15 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
     <Grid Padding="20">
-        <StackPanel VerticalAlignment="Center" Spacing="12">
-            <TextBlock Text="Яндекс Музыка для Windows 10 Mobile"
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Margin="0,0,0,12" Text="Яндекс Музыка для Windows 10 Mobile"
                        FontSize="24" TextWrapping="WrapWholeWords" />
-            <TextBlock Text="Стартовая версия: вставь прямую ссылку на аудио для проверки воспроизведения."
+            <TextBlock Margin="0,0,0,12" Text="Стартовая версия: вставь прямую ссылку на аудио для проверки воспроизведения."
                        TextWrapping="WrapWholeWords" Opacity="0.8" />
-            <TextBox x:Name="UrlBox" Header="Прямая ссылка на аудио"
+            <TextBox Margin="0,0,0,12" x:Name="UrlBox" Header="Прямая ссылка на аудио"
                      PlaceholderText="https://example.com/audio.mp3" />
-            <Button Content="Воспроизвести" Click="PlayButton_Click" HorizontalAlignment="Stretch" />
-            <Button Content="Остановить" Click="StopButton_Click" HorizontalAlignment="Stretch" />
+            <Button Margin="0,0,0,12" Content="Воспроизвести" Click="PlayButton_Click" HorizontalAlignment="Stretch" />
+            <Button Margin="0,0,0,12" Content="Остановить" Click="StopButton_Click" HorizontalAlignment="Stretch" />
             <TextBlock x:Name="StatusText" Text="Ожидание ссылки." TextWrapping="WrapWholeWords" />
             <MediaElement x:Name="Player" AreTransportControlsEnabled="True"
                           AutoPlay="False" />
