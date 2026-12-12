@@ -27,7 +27,7 @@ namespace YandexMusic.W10M
             if (!response.IsSuccessStatusCode)
                 throw new Exception("HTTP " + (int)response.StatusCode + ": " + body);
             var root = JsonObject.Parse(body);
-            JsonValue error;
+            IJsonValue error;
             if (root.TryGetValue("error", out error))
                 throw new Exception("API вернул ошибку: " + error.ToString());
             return root;
