@@ -15,7 +15,8 @@ namespace YandexMusic.W10M
         {
             Uri audioUri;
             if (!Uri.TryCreate(UrlBox.Text.Trim(), UriKind.Absolute, out audioUri) ||
-                (audioUri.Scheme != Uri.UriSchemeHttp && audioUri.Scheme != Uri.UriSchemeHttps))
+                (!string.Equals(audioUri.Scheme, "http", StringComparison.OrdinalIgnoreCase) &&
+                 !string.Equals(audioUri.Scheme, "https", StringComparison.OrdinalIgnoreCase)))
             {
                 StatusText.Text = "Введи корректную HTTP/HTTPS-ссылку на аудиофайл.";
                 return;
