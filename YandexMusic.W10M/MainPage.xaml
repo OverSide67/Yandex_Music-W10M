@@ -8,100 +8,53 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Grid Padding="16,12" Background="#18181F">
+
+        <Grid Padding="16,10" Background="#17171D">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="Яндекс Музыка" FontSize="24" FontWeight="SemiBold"/>
-                <TextBlock Text="Неофициальный клиент для Windows 10 Mobile" FontSize="11" Foreground="#A5A5B0"/>
+                <TextBlock Text="Яндекс Музыка" FontSize="25" FontWeight="SemiBold"/>
+                <TextBlock Text="MUSIC FOR EVERY MOMENT" FontSize="10" Foreground="#A5A5B0"/>
             </StackPanel>
-            <Button x:Name="ConnectButton" Grid.Column="1" Content="Войти" Click="ConnectButton_Click"
-                    VerticalAlignment="Center" Background="#FFCC00" Foreground="#171717"/>
+            <Button x:Name="HomeButton" Grid.Column="1" Content="⌂" FontSize="22"
+                    Click="HomeButton_Click" Background="Transparent" Foreground="White"
+                    VerticalAlignment="Center"/>
         </Grid>
-        <Pivot Grid.Row="1" x:Name="MainPivot" Foreground="White" Background="#101014">
-            <PivotItem Header="Главная">
-                <ScrollViewer>
-                    <StackPanel Padding="16">
-                        <TextBlock Text="Добро пожаловать" FontSize="27" FontWeight="SemiBold" Margin="0,8,0,4"/>
-                        <TextBlock x:Name="AccountText" Text="Подключи аккаунт Яндекса, чтобы открыть свою музыку."
-                                   TextWrapping="Wrap" Foreground="#B7B7C2" Margin="0,0,0,20"/>
-                        <Border Background="#1D1D25" CornerRadius="8" Padding="14">
-                            <StackPanel>
-                                <TextBlock Text="Подключение аккаунта" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                                <TextBlock Text="Вставь OAuth-токен. Он хранится локально в защищённом хранилище Windows и отправляется только API Яндекс Музыки."
-                                           TextWrapping="Wrap" Foreground="#B7B7C2" FontSize="12" Margin="0,0,0,10"/>
-                                <PasswordBox x:Name="TokenBox" Header="OAuth-токен" PlaceholderText="Токен Яндекса"/>
-                                <Button Content="Подключить и сохранить" Click="ConnectButton_Click" HorizontalAlignment="Stretch"
-                                        Background="#FFCC00" Foreground="#171717" Margin="0,10,0,0"/>
-                                <TextBlock x:Name="StatusText" Text="Не подключено" Foreground="#B7B7C2" Margin="0,10,0,0"
-                                           TextWrapping="Wrap"/>
-                            </StackPanel>
-                        </Border>
-                        <TextBlock Text="Что уже доступно" FontSize="18" FontWeight="SemiBold" Margin="0,22,0,8"/>
-                        <TextBlock Text="Поиск по каталогу • список любимых треков • ваши плейлисты"
-                                   TextWrapping="Wrap" Foreground="#B7B7C2"/>
-                    </StackPanel>
-                </ScrollViewer>
-            </PivotItem>
-            <PivotItem Header="Поиск">
-                <Grid Padding="12">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBox x:Name="SearchBox" PlaceholderText="Треки, артисты, альбомы" />
-                        <Button Grid.Column="1" Content="Найти" Click="SearchButton_Click" Margin="8,0,0,0"
-                                Background="#FFCC00" Foreground="#171717"/>
-                    </Grid>
-                    <ListView x:Name="SearchResults" Grid.Row="1" Margin="0,10,0,0"
-                              SelectionChanged="SearchResults_SelectionChanged">
-                        <ListView.ItemTemplate>
-                            <DataTemplate>
-                                <Grid Padding="4,8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Title}" FontSize="16" Foreground="White"
-                                                   TextTrimming="CharacterEllipsis"/>
-                                        <TextBlock Text="{Binding Artist}" FontSize="12" Foreground="#A5A5B0"
-                                                   TextTrimming="CharacterEllipsis"/>
-                                    </StackPanel>
-                                </Grid>
-                            </DataTemplate>
-                        </ListView.ItemTemplate>
-                    </ListView>
-                </Grid>
-            </PivotItem>
-            <PivotItem Header="Моя музыка">
-                <Grid Padding="14">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="Мне нравится" Click="LoadLikesButton_Click" Background="#292932" Foreground="White"/>
-                        <Button Content="Плейлисты" Click="LoadPlaylistsButton_Click" Background="#292932" Foreground="White"/>
-                    </StackPanel>
-                    <ListView x:Name="LibraryList" Grid.Row="1" Margin="0,10,0,0">
-                        <ListView.ItemTemplate>
-                            <DataTemplate>
-                                <StackPanel Padding="4,8">
-                                    <TextBlock Text="{Binding}" FontSize="15" Foreground="White" TextWrapping="Wrap"/>
-                                </StackPanel>
-                            </DataTemplate>
-                        </ListView.ItemTemplate>
-                    </ListView>
-                </Grid>
-            </PivotItem>
-        </Pivot>
+
+        <Grid Grid.Row="1" Background="#101014">
+            <WebView x:Name="MusicWebView" DefaultBackgroundColor="#101014"
+                     NavigationStarting="MusicWebView_NavigationStarting"
+                     NavigationCompleted="MusicWebView_NavigationCompleted"
+                     NavigationFailed="MusicWebView_NavigationFailed"/>
+            <Border x:Name="ErrorPanel" Background="#E6101014" Padding="20"
+                    VerticalAlignment="Bottom" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="Не удалось открыть Яндекс Музыку" FontSize="18"
+                               FontWeight="SemiBold" Foreground="White"/>
+                    <TextBlock x:Name="ErrorText" Text="Проверь подключение к интернету."
+                               TextWrapping="Wrap" Foreground="#C8C8D0" Margin="0,6,0,10"/>
+                    <Button Content="Повторить" Click="RefreshButton_Click"
+                            HorizontalAlignment="Left" Background="#FFCC00" Foreground="#171717"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" Background="#17171D" Padding="8,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Content="НАЗАД" Click="BackButton_Click" Background="Transparent"
+                    Foreground="White" HorizontalAlignment="Stretch"/>
+            <Button Grid.Column="1" Content="ОБНОВИТЬ" Click="RefreshButton_Click"
+                    Background="Transparent" Foreground="White" HorizontalAlignment="Stretch"/>
+            <Button Grid.Column="2" Content="ГЛАВНАЯ" Click="HomeButton_Click"
+                    Background="Transparent" Foreground="#FFCC00" HorizontalAlignment="Stretch"/>
+        </Grid>
     </Grid>
 </Page>
