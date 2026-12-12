@@ -87,7 +87,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                    <StackPanel Orientation="Horizontal">
                         <Button Content="Мне нравится" Click="LoadLikesButton_Click" Background="#292932" Foreground="White"/>
                         <Button Content="Плейлисты" Click="LoadPlaylistsButton_Click" Background="#292932" Foreground="White"/>
                     </StackPanel>
