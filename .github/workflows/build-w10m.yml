@@ -1,0 +1,54 @@
+name: Build W10M
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Create development certificate
+        shell: pwsh
+        run: |
+          $password = ConvertTo-SecureString -String "W10M-CI" -Force -AsPlainText
+          $cert = New-SelfSignedCertificate `
+            -Type Custom `
+            -Subject "CN=OverSide67" `
+            -KeyUsage DigitalSignature `
+            -FriendlyName "Yandex Music W10M" `
+            -CertStoreLocation "Cert:\CurrentUser\My" `
+            -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          Export-PfxCertificate -Cert $cert -FilePath "$env:GITHUB_WORKSPACE\YandexMusicW10M.pfx" -Password $password
+
+      - name: Restore
+        run: msbuild YandexMusic.W10M\YandexMusic.W10M.csproj /t:Restore /p:Configuration=Release /p:Platform=ARM
+
+      - name: Build ARM package
+        run: >
+          msbuild YandexMusic.W10M\YandexMusic.W10M.csproj
+          /t:Build
+          /p:Configuration=Release
+          /p:Platform=ARM
+          /p:AppxBundle=Never
+          /p:GenerateAppxPackageOnBuild=true
+          /p:AppxPackageSigningEnabled=true
+          /p:PackageCertificateKeyFile="${{ github.workspace }}\YandexMusicW10M.pfx"
+          /p:PackageCertificatePassword="W10M-CI"
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: YandexMusic-W10M-ARM
+          if-no-files-found: error
+          path: |
+            YandexMusic.W10M\AppPackages\**\*.appx
+            YandexMusic.W10M\AppPackages\**\*.appxbundle

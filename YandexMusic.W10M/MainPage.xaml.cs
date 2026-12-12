@@ -149,8 +149,46 @@ namespace YandexMusic.W10M
         {
             var selected = SearchResults.SelectedItem as TrackItem;
             if (selected == null) return;
-            StatusText.Text = "Выбран трек: " + selected.Title + ". Подключение полноценного потока — следующий этап.";
+            StatusText.Text = "Запускаем воспроизведение: " + selected.Title + "…";
             SearchResults.SelectedItem = null;
+            PlayTrackAsync(selected);
+        }
+
+        private async void PlayTrackAsync(TrackItem track)
+        {
+            if (_api == null)
+            {
+                StatusText.Text = "Сначала подключи аккаунт.";
+                return;
+            }
+
+            try
+            {
+                var url = await _api.GetDownloadUrlAsync(track.Id);
+                Player.Source = new Uri(url);
+                NowPlayingText.Text = track.Title + (track.Artist.Length > 0 ? " — " + track.Artist : "");
+                Player.Play();
+                PlayButton.Content = "Ⅱ";
+                StatusText.Text = "Воспроизводится: " + track.Title;
+            }
+            catch (Exception ex)
+            {
+                StatusText.Text = "Не удалось воспроизвести трек: " + ex.Message;
+            }
+        }
+
+        private void PlayButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (Player.CurrentState == Windows.UI.Xaml.Media.MediaElementState.Playing)
+            {
+                Player.Pause();
+                PlayButton.Content = "▶";
+            }
+            else
+            {
+                Player.Play();
+                PlayButton.Content = "Ⅱ";
+            }
         }
     }
 }

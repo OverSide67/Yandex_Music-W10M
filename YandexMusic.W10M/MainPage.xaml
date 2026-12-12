@@ -8,6 +8,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Grid Padding="16,12" Background="#18181F">
             <Grid.ColumnDefinitions>
@@ -103,5 +104,21 @@
                 </Grid>
             </PivotItem>
         </Pivot>
+        <Grid Grid.Row="2" Padding="12" Background="#202028">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock x:Name="NowPlayingText" Text="Ничего не играет"
+                           Foreground="White" TextTrimming="CharacterEllipsis"/>
+                <MediaElement x:Name="Player" AudioCategory="BackgroundCapableMedia"
+                              Width="1" Height="1" AreTransportControlsEnabled="False"
+                              IsLooping="False" IsFullWindow="False"/>
+            </StackPanel>
+            <Button x:Name="PlayButton" Grid.Column="1" Content="▶" Click="PlayButton_Click"
+                    Width="48" Height="48" Padding="0" Background="#FFCC00"
+                    Foreground="#171717" FontSize="18"/>
+        </Grid>
     </Grid>
 </Page>

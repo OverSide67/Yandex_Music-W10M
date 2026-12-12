@@ -5,6 +5,8 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using Windows.Data.Json;
+using Windows.Security.Cryptography;
+using Windows.Security.Cryptography.Core;
 
 namespace YandexMusic.W10M
 {
@@ -136,6 +138,46 @@ namespace YandexMusic.W10M
                 if (title.Length > 0) output.Add(title);
             }
             return output;
+        }
+
+        public async Task<string> GetDownloadUrlAsync(string trackId)
+        {
+            var root = await GetObjectAsync("/tracks/" + Uri.EscapeDataString(trackId) + "/download-info");
+            var result = ObjectAt(root, "result");
+            IJsonValue downloadValue;
+            JsonObject download = null;
+
+            if (root.TryGetValue("result", out downloadValue))
+            {
+                if (downloadValue.ValueType == JsonValueType.Array)
+                {
+                    var downloads = downloadValue.GetArray();
+                    if (downloads.Count > 0 && downloads.GetObjectAt(0).ValueType == JsonValueType.Object)
+                        download = downloads.GetObjectAt(0);
+                }
+                else if (downloadValue.ValueType == JsonValueType.Object)
+                {
+                    download = downloadValue.GetObject();
+                }
+            }
+
+            if (download == null)
+                throw new Exception("API не вернул download-info.");
+
+            var host = StringAt(download, "host");
+            var path = StringAt(download, "path");
+            var ts = StringAt(download, "ts");
+            var s = StringAt(download, "s");
+            if (host.Length == 0 || path.Length == 0)
+                throw new Exception("Некорректные данные потока.");
+
+            var hashBuffer = CryptographicBuffer.ConvertStringToBinary(
+                "XGRlBW9FXlekgbPrRHuSiA" + path.TrimStart('/') + s,
+                BinaryStringEncoding.Utf8);
+            var hash = HashAlgorithmProvider.OpenAlgorithm(HashAlgorithmNames.Md5).HashData(hashBuffer);
+            var signature = CryptographicBuffer.EncodeToHexString(hash).ToLowerInvariant();
+
+            return "https://" + host + "/get-mp3/" + signature + "/" + ts + path;
         }
     }
 
