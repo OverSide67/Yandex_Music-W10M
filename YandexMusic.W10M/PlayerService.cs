@@ -26,7 +26,6 @@ namespace YandexMusic.W10M
             _controls.IsPlayEnabled = true;
             _controls.IsPauseEnabled = true;
             _controls.IsStopEnabled = true;
-            _controls.ButtonPressed += Controls_ButtonPressed;
 
             _player.MediaFailed += Player_MediaFailed;
             _player.MediaEnded += Player_MediaEnded;
@@ -69,24 +68,6 @@ namespace YandexMusic.W10M
             _player.Pause();
             _player.Source = null;
             _controls.PlaybackStatus = MediaPlaybackStatus.Stopped;
-        }
-
-        private void Controls_ButtonPressed(
-            SystemMediaTransportControls sender,
-            SystemMediaTransportControlsButtonPressedEventArgs args)
-        {
-            switch (args.Button)
-            {
-                case SystemMediaTransportControlsButton.Play:
-                    _player.Play();
-                    break;
-                case SystemMediaTransportControlsButton.Pause:
-                    _player.Pause();
-                    break;
-                case SystemMediaTransportControlsButton.Stop:
-                    Stop();
-                    break;
-            }
         }
 
         private void PlaybackSession_PlaybackStateChanged(
@@ -134,7 +115,6 @@ namespace YandexMusic.W10M
 
         public void Dispose()
         {
-            _controls.ButtonPressed -= Controls_ButtonPressed;
             _player.MediaFailed -= Player_MediaFailed;
             _player.MediaEnded -= Player_MediaEnded;
             _player.PlaybackSession.PlaybackStateChanged -= PlaybackSession_PlaybackStateChanged;
