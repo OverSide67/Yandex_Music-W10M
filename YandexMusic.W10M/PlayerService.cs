@@ -18,7 +18,7 @@ namespace YandexMusic.W10M
         public PlayerService()
         {
             _player = new MediaPlayer();
-            _player.AudioCategory = MediaPlayerAudioCategory.BackgroundCapableMedia;
+            _player.AudioCategory = MediaPlayerAudioCategory.Media;
             _player.CommandManager.IsEnabled = true;
 
             _controls = _player.SystemMediaTransportControls;
