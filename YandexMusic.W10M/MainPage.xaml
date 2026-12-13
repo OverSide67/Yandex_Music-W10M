@@ -19,8 +19,9 @@
                 <TextBlock Text="Яндекс Музыка" FontSize="24" FontWeight="SemiBold"/>
                 <TextBlock Text="Неофициальный клиент для Windows 10 Mobile" FontSize="11" Foreground="#A5A5B0"/>
             </StackPanel>
-            <Button x:Name="ConnectButton" Grid.Column="1" Content="Войти" Click="ConnectButton_Click"
-                    VerticalAlignment="Center" Background="#FFCC00" Foreground="#171717"/>
+            <Button x:Name="ConnectButton" Grid.Column="1" Content="Войти с Яндексом"
+                    Click="ConnectButton_Click" VerticalAlignment="Center"
+                    Background="#FFCC00" Foreground="#171717"/>
         </Grid>
         <Pivot Grid.Row="1" x:Name="MainPivot" Foreground="White" Background="#101014">
             <PivotItem Header="Главная">
@@ -32,13 +33,10 @@
                         <Border Background="#1D1D25" CornerRadius="8" Padding="14">
                             <StackPanel>
                                 <TextBlock Text="Подключение аккаунта" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                                <TextBlock Text="OAuth-токен хранится локально в защищённом хранилище Windows."
+                                <TextBlock Text="Войди через защищённое окно Яндекса. Токен сохранится в защищённом хранилище Windows."
                                            TextWrapping="Wrap" Foreground="#B7B7C2" FontSize="12" Margin="0,0,0,10"/>
-                                <PasswordBox x:Name="TokenBox" Header="OAuth-токен" PlaceholderText="Токен Яндекса"/>
-                                <Button Content="Подключить и сохранить" Click="ConnectButton_Click" HorizontalAlignment="Stretch"
-                                        Background="#FFCC00" Foreground="#171717" Margin="0,10,0,0"/>
-                                <TextBlock x:Name="StatusText" Text="Не подключено" Foreground="#B7B7C2" Margin="0,10,0,0"
-                                           TextWrapping="Wrap"/>
+                                <TextBlock x:Name="StatusText" Text="Не подключено" Foreground="#B7B7C2"
+                                           Margin="0,10,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
                         <TextBlock Text="Что уже доступно" FontSize="18" FontWeight="SemiBold" Margin="0,22,0,8"/>
