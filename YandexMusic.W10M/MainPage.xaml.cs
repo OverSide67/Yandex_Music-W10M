@@ -53,45 +53,45 @@ namespace YandexMusic.W10M
             });
         }
 
-        private void TryRestoreToken()
+        private async void TryRestoreToken()
         {
             try
             {
                 var vault = new PasswordVault();
                 var credentials = vault.FindAllByResource(VaultResource);
-                if (credentials.Count > 0)
-                {
-                    var credential = credentials[0];
-                    credential.RetrievePassword();
-                    TokenBox.Password = credential.Password;
-                    _api = new YandexMusicApi(credential.Password);
-                    StatusText.Text = "Сохранённый токен найден. Нажми «Подключить» для проверки.";
-                }
+                if (credentials.Count == 0) return;
+
+                var credential = credentials[0];
+                credential.RetrievePassword();
+                var api = new YandexMusicApi(credential.Password);
+                var account = await api.GetAccountStatusAsync();
+                _api = api;
+                _uid = account.UserId;
+                AccountText.Text = String.IsNullOrEmpty(account.DisplayName)
+                    ? "Аккаунт Яндекса подключён."
+                    : "Вы вошли как " + account.DisplayName;
+                StatusText.Text = "Сохранённая авторизация восстановлена.";
+                ConnectButton.Content = "Сменить аккаунт";
             }
             catch
             {
-                StatusText.Text = "Токен ещё не сохранён.";
+                _api = null;
+                _uid = null;
+                StatusText.Text = "Войдите через Яндекс ID.";
             }
         }
 
         private async void ConnectButton_Click(object sender, RoutedEventArgs e)
         {
-            var token = TokenBox.Password.Trim();
-            if (String.IsNullOrWhiteSpace(token))
-            {
-                StatusText.Text = "Введи OAuth-токен.";
-                MainPivot.SelectedIndex = 0;
-                return;
-            }
-
             ConnectButton.IsEnabled = false;
-            StatusText.Text = "Проверяем подключение…";
+            StatusText.Text = "Открываем безопасную авторизацию Яндекса…";
             try
             {
+                var token = await YandexOAuth.AuthorizeAsync();
+                StatusText.Text = "Проверяем доступ к Яндекс Музыке…";
+
                 var api = new YandexMusicApi(token);
                 var account = await api.GetAccountStatusAsync();
-                _uid = account.UserId;
-                _api = api;
 
                 var vault = new PasswordVault();
                 try
@@ -102,15 +102,21 @@ namespace YandexMusic.W10M
                 catch { }
                 vault.Add(new PasswordCredential(VaultResource, "current", token));
 
+                _api = api;
+                _uid = account.UserId;
                 AccountText.Text = String.IsNullOrEmpty(account.DisplayName)
-                    ? "Аккаунт подключён. Можно искать музыку и открывать библиотеку."
+                    ? "Аккаунт Яндекса подключён."
                     : "Вы вошли как " + account.DisplayName;
                 StatusText.Text = "Подключено. UID: " + _uid;
-                ConnectButton.Content = "Подключено";
+                ConnectButton.Content = "Сменить аккаунт";
+            }
+            catch (OperationCanceledException)
+            {
+                StatusText.Text = "Вход отменён.";
             }
             catch (Exception ex)
             {
-                StatusText.Text = "Не удалось подключиться: " + ex.Message;
+                StatusText.Text = "Не удалось войти: " + ex.Message;
             }
             finally
             {
@@ -122,7 +128,7 @@ namespace YandexMusic.W10M
         {
             if (_api == null)
             {
-                StatusText.Text = "Сначала подключи аккаунт на вкладке «Главная».";
+                StatusText.Text = "Сначала войди через Яндекс ID на вкладке «Главная».";
                 MainPivot.SelectedIndex = 0;
                 return;
             }
@@ -162,7 +168,7 @@ namespace YandexMusic.W10M
             if (_api == null)
             {
                 MainPivot.SelectedIndex = 0;
-                StatusText.Text = "Сначала подключи аккаунт.";
+                StatusText.Text = "Сначала войди через Яндекс ID.";
                 return;
             }
             await LoadLibrary(async () => await _api.GetLikedTracksAsync(_uid));
@@ -173,7 +179,7 @@ namespace YandexMusic.W10M
             if (_api == null)
             {
                 MainPivot.SelectedIndex = 0;
-                StatusText.Text = "Сначала подключи аккаунт.";
+                StatusText.Text = "Сначала войди через Яндекс ID.";
                 return;
             }
             await LoadLibrary(async () => await _api.GetPlaylistsAsync(_uid));
@@ -208,7 +214,7 @@ namespace YandexMusic.W10M
         {
             if (_api == null)
             {
-                StatusText.Text = "Сначала подключи аккаунт.";
+                StatusText.Text = "Сначала войди через Яндекс ID.";
                 return;
             }
 
