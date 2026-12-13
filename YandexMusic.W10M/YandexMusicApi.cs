@@ -168,6 +168,12 @@ namespace YandexMusic.W10M
             if (String.IsNullOrWhiteSpace(query))
                 return new ObservableCollection<TrackItem>();
 
+            var cacheKey = query.Trim().ToLowerInvariant();
+            SearchCacheEntry cached;
+            if (_searchCache.TryGetValue(cacheKey, out cached) &&
+                DateTimeOffset.UtcNow - cached.CreatedUtc < TimeSpan.FromMinutes(3))
+                return new ObservableCollection<TrackItem>(cached.Items);
+
             var path = "/search?type=track&page=0&nocorrect=false&text=" +
                 Uri.EscapeDataString(query.Trim());
             var root = await GetObjectAsync(path, cancellationToken);
@@ -199,6 +205,30 @@ namespace YandexMusic.W10M
                     Artist = names
                 });
             }
+            var cachedItems = new List<TrackItem>();
+            foreach (var item in output)
+                cachedItems.Add(new TrackItem {
+                    Id = item.Id, Title = item.Title, Artist = item.Artist
+                });
+
+            if (_searchCache.Count >= 5)
+            {
+                string oldestKey = null;
+                DateTimeOffset oldest = DateTimeOffset.MaxValue;
+                foreach (var pair in _searchCache)
+                {
+                    if (pair.Value.CreatedUtc < oldest)
+                    {
+                        oldest = pair.Value.CreatedUtc;
+                        oldestKey = pair.Key;
+                    }
+                }
+                if (oldestKey != null) _searchCache.Remove(oldestKey);
+            }
+
+            _searchCache[cacheKey] = new SearchCacheEntry {
+                CreatedUtc = DateTimeOffset.UtcNow, Items = cachedItems
+            };
             return output;
         }
 
