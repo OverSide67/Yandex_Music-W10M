@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,7 +23,7 @@ jobs:
           /t:Restore
           /p:Configuration=Release
           /p:Platform=ARM
-          /p:TargetPlatformVersion=10.0.22621.0
+          /p:TargetPlatformVersion=10.0.19041.0
           /p:TargetPlatformMinVersion=10.0.15063.0
 
       - name: Build ARM package
@@ -32,7 +32,7 @@ jobs:
           /t:Build
           /p:Configuration=Release
           /p:Platform=ARM
-          /p:TargetPlatformVersion=10.0.22621.0
+          /p:TargetPlatformVersion=10.0.19041.0
           /p:TargetPlatformMinVersion=10.0.15063.0
           /p:AppxBundle=Never
           /p:GenerateAppxPackageOnBuild=true
