@@ -1,33 +1,21 @@
-name: Build W10M
+name: Build W10M ARM
 
 on:
   push:
-    branches: [main]
+    branches: [ main, feature/w10m-stability-player ]
+  pull_request:
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
-
-      - name: Create development certificate
-        shell: pwsh
-        run: |
-          $password = ConvertTo-SecureString -String "W10M-CI" -Force -AsPlainText
-          $cert = New-SelfSignedCertificate `
-            -Type Custom `
-            -Subject "CN=OverSide67" `
-            -KeyUsage DigitalSignature `
-            -FriendlyName "Yandex Music W10M" `
-            -CertStoreLocation "Cert:\CurrentUser\My" `
-            -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
-          Export-PfxCertificate -Cert $cert -FilePath "$env:GITHUB_WORKSPACE\YandexMusicW10M.pfx" -Password $password
 
       - name: Restore
         run: >
@@ -48,9 +36,7 @@ jobs:
           /p:TargetPlatformMinVersion=10.0.15063.0
           /p:AppxBundle=Never
           /p:GenerateAppxPackageOnBuild=true
-          /p:AppxPackageSigningEnabled=true
-          /p:PackageCertificateKeyFile="${{ github.workspace }}\YandexMusicW10M.pfx"
-          /p:PackageCertificatePassword="W10M-CI"
+          /p:AppxPackageSigningEnabled=false
 
       - name: Upload packages
         uses: actions/upload-artifact@v4
@@ -60,3 +46,4 @@ jobs:
           path: |
             YandexMusic.W10M\AppPackages\**\*.appx
             YandexMusic.W10M\AppPackages\**\*.appxbundle
+            YandexMusic.W10M\bin\ARM\Release\**
