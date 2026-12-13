@@ -2,7 +2,6 @@ using System;
 using Windows.Media;
 using Windows.Media.Core;
 using Windows.Media.Playback;
-using Windows.Media.Control;
 
 namespace YandexMusic.W10M
 {
@@ -13,8 +12,8 @@ namespace YandexMusic.W10M
         private readonly MediaPlayer _player;
         private readonly SystemMediaTransportControls _controls;
 
-        public event EventHandler<string> StatusChanged;
-        public event EventHandler<string> PlaybackError;
+        public event Action<string> StatusChanged;
+        public event Action<string> PlaybackError;
 
         public PlayerService()
         {
@@ -124,13 +123,13 @@ namespace YandexMusic.W10M
                 ? "Не удалось открыть аудиопоток."
                 : args.ErrorMessage;
             var handler = PlaybackError;
-            if (handler != null) handler(this, message);
+            if (handler != null) handler(message);
         }
 
         private void RaiseStatus(string message)
         {
             var handler = StatusChanged;
-            if (handler != null) handler(this, message);
+            if (handler != null) handler(message);
         }
 
         public void Dispose()
