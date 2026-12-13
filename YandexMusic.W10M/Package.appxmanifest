@@ -3,7 +3,8 @@
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
-  IgnorableNamespaces="mp uap">
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  IgnorableNamespaces="mp uap uap3">
   <Identity Name="OverSide67.YandexMusicW10M" Publisher="CN=OverSide67" Version="1.0.0.0" />
   <mp:PhoneIdentity
     PhoneProductId="7F8B7B1D-5B0E-4B7D-9F5A-2E8D4C1A6B30"
@@ -27,6 +28,6 @@
   </Applications>
   <Capabilities>
     <Capability Name="internetClient" />
-    <uap:Capability Name="backgroundMediaPlayback" />
+    <uap3:Capability Name="backgroundMediaPlayback" />
   </Capabilities>
 </Package>
