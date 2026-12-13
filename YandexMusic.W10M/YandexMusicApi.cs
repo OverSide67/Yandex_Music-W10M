@@ -288,8 +288,7 @@ namespace YandexMusic.W10M
                 if (downloadValue.ValueType == JsonValueType.Array)
                 {
                     var downloads = downloadValue.GetArray();
-                    if (downloads.Count > 0 &&
-                        downloads.GetAt(0).ValueType == JsonValueType.Object)
+                    if (downloads.Count > 0)
                         download = downloads.GetObjectAt(0);
                 }
                 else if (downloadValue.ValueType == JsonValueType.Object)
