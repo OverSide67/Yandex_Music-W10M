@@ -19,8 +19,9 @@
                 <TextBlock Text="Яндекс Музыка" FontSize="24" FontWeight="SemiBold"/>
                 <TextBlock Text="Неофициальный клиент для Windows 10 Mobile" FontSize="11" Foreground="#A5A5B0"/>
             </StackPanel>
-            <Button x:Name="ConnectButton" Grid.Column="1" Content="Войти" Click="ConnectButton_Click"
-                    VerticalAlignment="Center" Background="#FFCC00" Foreground="#171717"/>
+            <Button x:Name="ConnectButton" Grid.Column="1" Content="Войти с Яндексом"
+                    Click="ConnectButton_Click" VerticalAlignment="Center"
+                    Background="#FFCC00" Foreground="#171717"/>
         </Grid>
         <Pivot Grid.Row="1" x:Name="MainPivot" Foreground="White" Background="#101014">
             <PivotItem Header="Главная">
@@ -32,13 +33,10 @@
                         <Border Background="#1D1D25" CornerRadius="8" Padding="14">
                             <StackPanel>
                                 <TextBlock Text="Подключение аккаунта" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8"/>
-                                <TextBlock Text="Вставь OAuth-токен. Он хранится локально в защищённом хранилище Windows и отправляется только API Яндекс Музыки."
+                                <TextBlock Text="Войди через защищённое окно Яндекса. Токен сохранится в защищённом хранилище Windows."
                                            TextWrapping="Wrap" Foreground="#B7B7C2" FontSize="12" Margin="0,0,0,10"/>
-                                <PasswordBox x:Name="TokenBox" Header="OAuth-токен" PlaceholderText="Токен Яндекса"/>
-                                <Button Content="Подключить и сохранить" Click="ConnectButton_Click" HorizontalAlignment="Stretch"
-                                        Background="#FFCC00" Foreground="#171717" Margin="0,10,0,0"/>
-                                <TextBlock x:Name="StatusText" Text="Не подключено" Foreground="#B7B7C2" Margin="0,10,0,0"
-                                           TextWrapping="Wrap"/>
+                                <TextBlock x:Name="StatusText" Text="Не подключено" Foreground="#B7B7C2"
+                                           Margin="0,10,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Border>
                         <TextBlock Text="Что уже доступно" FontSize="18" FontWeight="SemiBold" Margin="0,22,0,8"/>
@@ -58,8 +56,8 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBox x:Name="SearchBox" PlaceholderText="Треки, артисты, альбомы" />
-                        <Button Grid.Column="1" Content="Найти" Click="SearchButton_Click" Margin="8,0,0,0"
+                        <TextBox x:Name="SearchBox" PlaceholderText="Треки, артисты, альбомы"/>
+                        <Button x:Name="SearchButton" Grid.Column="1" Content="Найти" Click="SearchButton_Click" Margin="8,0,0,0"
                                 Background="#FFCC00" Foreground="#171717"/>
                     </Grid>
                     <ListView x:Name="SearchResults" Grid.Row="1" Margin="0,10,0,0"
@@ -67,9 +65,6 @@
                         <ListView.ItemTemplate>
                             <DataTemplate>
                                 <Grid Padding="4,8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
                                     <StackPanel>
                                         <TextBlock Text="{Binding Title}" FontSize="16" Foreground="White"
                                                    TextTrimming="CharacterEllipsis"/>
@@ -112,9 +107,8 @@
             <StackPanel>
                 <TextBlock x:Name="NowPlayingText" Text="Ничего не играет"
                            Foreground="White" TextTrimming="CharacterEllipsis"/>
-                <MediaElement x:Name="Player" AudioCategory="BackgroundCapableMedia"
-                              Width="1" Height="1" AreTransportControlsEnabled="False"
-                              IsLooping="False" IsFullWindow="False"/>
+                <TextBlock Text="Фоновое воспроизведение управляется системными медиакнопками."
+                           Foreground="#A5A5B0" FontSize="10"/>
             </StackPanel>
             <Button x:Name="PlayButton" Grid.Column="1" Content="▶" Click="PlayButton_Click"
                     Width="48" Height="48" Padding="0" Background="#FFCC00"
