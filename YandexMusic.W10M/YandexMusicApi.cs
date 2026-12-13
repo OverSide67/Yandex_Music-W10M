@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Net;
 using System.Net.Http;
@@ -16,7 +17,7 @@ namespace YandexMusic.W10M
     {
         private const string BaseUrl = "https://api.music.yandex.net";
         private static readonly HttpClient Http = CreateHttpClient();
-        private readonly string _token;
+        private readonly string _token;\n        private readonly Dictionary<string, SearchCacheEntry> _searchCache =\n            new Dictionary<string, SearchCacheEntry>();
 
         private static HttpClient CreateHttpClient()
         {
@@ -285,7 +286,7 @@ namespace YandexMusic.W10M
         }
     }
 
-    public sealed class ApiException : Exception
+    internal sealed class SearchCacheEntry\n    {\n        public DateTimeOffset CreatedUtc { get; set; }\n        public List<TrackItem> Items { get; set; }\n    }\n\n    public sealed class ApiException : Exception
     {
         public int StatusCode { get; private set; }
 
